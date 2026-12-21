@@ -43,3 +43,11 @@ test('a missing SITE_ENV is production-safe, while explicit staging remains noin
   assert.equal(r.stdout,expected,`SITE_ENV=${siteEnv??'(unset)'}`);
  }
 });
+
+
+test('default production canonical is the public www host',()=>{
+ const env={...process.env}; delete env.SITE_URL; delete env.SITE_ENV;
+ const r=spawnSync(process.execPath,['--input-type=module','-e','import {config} from "./src/config.mjs"; process.stdout.write(config.baseUrl)'],{env,encoding:'utf8'});
+ assert.equal(r.status,0,r.stderr);
+ assert.equal(r.stdout,'https://www.elderindex.co.uk');
+});
