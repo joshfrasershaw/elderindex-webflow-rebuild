@@ -54,7 +54,7 @@ test('default production canonical is the public www host',()=>{
 
 
 test('production build helper pins the public www canonical',()=>{
- const source=readFileSync(new URL('./production.mjs',import.meta.url),'utf8');
+ const source=fs.readFileSync(new URL('./production.mjs',import.meta.url),'utf8');
  assert.match(source,/SITE_URL:'https:\/\/www\.elderindex\.co\.uk'/);
  assert.doesNotMatch(source,/SITE_URL:'https:\/\/elderindex\.co\.uk'/);
 });
