@@ -31,7 +31,7 @@ const routes=pages.map(p=>{
 });
 const rules=read('_redirects').trim().split('\n').map(x=>x.split(/\s+/));
 assert.equal(new Set(rules.map(r=>r[0])).size,rules.length,'Duplicate redirect source');
-for(const [from,to,status]of rules){assert.equal(status,'301');assert.ok(!from.startsWith('/assets/'));assert.ok(!rules.some(r=>r[0]===to),'Redirect chain '+from);assert.ok(pages.some(p=>p.path===to),'Unknown target '+to);}
+for(const [from,to,status]of rules){assert.equal(status,'301');assert.ok(!from.startsWith('/assets/'));assert.ok(!rules.some(r=>r[0]===to),'Redirect chain '+from);assert.ok((pages.some(p=>p.path===to)||(from==='/favicon.ico'&&to==='/assets/favicon.svg'&&read('assets/favicon.svg').includes('<svg'))),'Unknown target '+to);}
 assert.ok(!/\/\*\s+\//.test(read('_redirects')),'No blanket homepage redirect');
 // Migration acceptance follows the inventoried paths, not only whatever rules were generated.
 const migration=JSON.parse(fs.readFileSync('docs/launch/legacy-url-map.json','utf8'));

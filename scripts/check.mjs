@@ -65,7 +65,7 @@ if(JSON.stringify(sitemapUrls)!==JSON.stringify(expected))fail('sitemap','URLs d
 const robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');
 if(!robots.includes(`Sitemap: ${baseUrl}/sitemap.xml`)||!robots.includes('Allow: /'))fail('robots','Unexpected crawl policy');
 const redirects=fs.readFileSync(path.join(root,'_redirects'),'utf8').trim().split('\n');
-for(const rule of redirects){const [from,to,status]=rule.split(/\s+/);if(!from.startsWith('/')||!urls.has(to)||status!=='301')fail('redirects','Invalid rule '+rule);}
+for(const rule of redirects){const [from,to,status]=rule.split(/\s+/);if(!from.startsWith('/')||(!urls.has(to)&&!(from==='/favicon.ico'&&to==='/assets/favicon.svg'&&fs.existsSync(path.join(root,to))))||status!=='301')fail('redirects','Invalid rule '+rule);}
 const css=fs.readFileSync(path.join(root,'assets/site.css'),'utf8');
 for(const match of css.matchAll(/url\(['"]?(\/[^)'"]+)['"]?\)/g))if(!fs.existsSync(path.join(root,match[1])))fail('stylesheet','Missing local resource '+match[1]);
 const seenPhotos=new Set(), usedPhotos=[];

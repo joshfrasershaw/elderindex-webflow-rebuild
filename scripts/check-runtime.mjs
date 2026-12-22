@@ -10,6 +10,21 @@ try{
  let ready=false;for(let n=0;n<200;n++){if(child.exitCode!==null)throw Error(logs);try{await fetch(origin);ready=true;break;}catch{}await new Promise(r=>setTimeout(r,100));}assert.ok(ready,'Local Cloudflare runtime startup: '+logs);
  for(const p of pages){const r=await check(p.path,200);assert.equal(r.headers.get('x-robots-tag'),config.production?null:'noindex, follow');const h=await r.text();assert.ok(h.includes(`content="${config.production&&!['legal','concept'].includes(p.kind)?'index':'noindex'}, follow"`));}
  const rules=fs.readFileSync((process.env.BUILD_OUTPUT_DIR||'dist')+'/_redirects','utf8').trim().split('\n').map(l=>l.split(/\s+/));
+ // Independent inventory guards against silently dropping rules from both builds.
+ const targets=new Map(rules);
+ for(const [to,paths] of Object.entries({
+  '/about/':['/our-philosophy'],
+  '/framework/':['/framework/technical-performance','/framework/directory-alignment'],
+  '/guides/google-business-profile-care/':['/framework/google-maps-prominence'],
+  '/resources/cqc-rating-enquiries/':['/framework/cqc-schema-integration'],
+  '/glossary/':['/resources/glossary','/glossary/seo','/glossary/web-vitals','/glossary/featured-snippet','/glossary/primary-keyword','/glossary/anchor-distribution','/glossary/ranking']
+ }))for(const path of paths)for(const suffix of ['','/'])assert.equal(targets.get(path+suffix),to,path+suffix);
+ for(const p of pages)if(p.path!=='/'&&!['legal','concept'].includes(p.kind))assert.equal(targets.get(p.path.slice(0,-1)),p.path);
+ assert.equal(targets.get('/favicon.ico'),'/assets/favicon.svg');
+ const icon=await check('/assets/favicon.svg',200);
+ assert.match(icon.headers.get('content-type'),/^image\/svg\+xml/);
+ assert.match(await icon.text(),/<svg\b/);
+ for(const path of ['/governance/faq','/governance/faq/','/glossary/not-a-real-term'])await check(path,404);
  for(const[from,to]of rules){
   for(const search of ['', '?utm_source=release-check']){
    const r=await check(from+search,301);assert.ok(r.headers.get('location'),'Missing Location '+from);

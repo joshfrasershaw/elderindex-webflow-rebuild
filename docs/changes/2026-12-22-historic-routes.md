@@ -1,0 +1,6 @@
+# EI-20261222-01 | Historic route recovery
+Josh / Codex, routine reversible SEO maintenance under autonomous publishing v2 and launch G01. Baseline 5db4db8, 18 December Search Console examples checked on 22 December. NOT DEPLOYED / NOT VERIFIED pending quality and live checks.
+
+Keep the October inventory and shortcuts. Restore explicit 301s for both slash forms of twelve missing paths. The new entries in src/legacy-redirects.json record exact destinations. About explains the agency philosophy. CARE covers technical checks and directory accuracy. The Business Profile guide explains prominence. The CQC ratings resource discusses correct use of markup. The glossary covers the six search topics and replaces the old glossary index. These are intent matches inferred from the slugs and current text, without archived originals. Keep governance/faq at 404 because no governance FAQ exists. Route favicon.ico to the existing SVG. Add exact slashless rules for remaining sitemap pages to avoid temporary slash redirects. No page, sitemap, host or indexing directive changes.
+
+Run quality.yml including both local routers and verify public GETs after deployment. Revert this commit, rebuild both targets and repeat checks to roll back. Review coverage after 7 days, compare matched GSC periods at 28 days and qualified enquiries at 90 days. No ranking outcome assumed.
