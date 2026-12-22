@@ -332,3 +332,40 @@ test('the real analytics-off build offers controls without loading any tracker',
   await expect(page.getByRole('switch',{name:'Analytics',exact:true})).toBeDisabled();
   expect(await eventNames(page)).toEqual([]);expect(external).toEqual([]);
 });
+
+test('Provider links lead to specialist services and enquiry routes', async ({page})=>{
+  for(const width of [320,1440]){
+    await page.setViewportSize({width,height:900});
+    for(const [label,slug,cta] of [
+      ['Care home SEO','care-home-seo','Discuss your care home’s visibility'],
+      ['Home care SEO','home-care','Discuss your agency’s local SEO'],
+      ['','care-directory-management','Discuss your directory profiles']
+    ]){
+      if(label){
+        await page.goto('/');
+        const card=page.locator('.service-tile').filter({hasText:'Search visibility'});
+        await expect(card.locator('a[href="/services/search-visibility/"]')).toBeVisible();
+        await card.getByRole('link',{name:label,exact:true}).click();
+        await expect(page).toHaveURL('/services/'+slug+'/');
+        await page.goto('/services/search-visibility/');
+        await page.locator('.page-hero').getByRole('link',{name:label,exact:true}).click();
+      }else{
+        await page.goto('/services/care-directory-management/');
+        await expect(page.locator('.service-copy-block a[href="/services/search-visibility/"]')).toHaveText('local SEO');
+      }
+      await expect(page).toHaveURL('/services/'+slug+'/');
+      await expect(page.locator('#contact input[name="website"]')).toHaveJSProperty('required',false);
+      const action=page.locator('.hero-buttons').getByRole('link',{name:cta,exact:true});
+      await expect(action).toBeVisible();
+      expect(await action.evaluate(a=>a.getBoundingClientRect().right)).toBeLessThanOrEqual(width);
+      await action.click();
+      await expect(page).toHaveURL('/talk-to-us/');
+    }
+    await page.goto('/services/website-design/');
+    const caption=page.locator('.service-device-figure figcaption');
+    await expect(caption).toContainText('Illustrative, uncommissioned');
+    for(const slug of ['the-meadow-house','kindred-at-home']){
+      await expect(caption.locator('a[href="/concepts/'+slug+'/"]')).toBeVisible();
+    }
+  }
+});

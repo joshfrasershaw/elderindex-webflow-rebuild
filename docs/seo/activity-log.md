@@ -119,3 +119,6 @@ EI-20261028-02 final verification: clean source e3275522e73e3d083ac768bc04da8e30
 
 ## 22 December 2026 | EI-20261222-01
 [Historic route recovery](../changes/2026-12-22-historic-routes.md) from 5db4db8. LIVE at https://www.elderindex.co.uk/ on 22 December 2026. [PR 2](https://github.com/joshfrasershaw/elderindex-webflow-rebuild/pull/2) implementation 9bebc8d, release 4123a46a7188a5dddda5777dacc2ada9a4db386d, Cloudflare build 7d98fb03-7a56-4cdb-b52e-78250a327208 finished at 19:37:33 UTC. [Quality run](https://github.com/joshfrasershaw/elderindex-webflow-rebuild/actions/runs/51150676097) passed including the default noindex guard, 23 browser tests, 713 HTTP checks each for staging and production, and 365 apex checks. Local Chromium was unavailable, so browser evidence comes from CI.
+
+## 22 December 2026 | EI-20261222-02
+[Service discovery and enquiry context](../changes/2026-12-22-service-paths.md) from fe0b910. The homepage and search hub expose both specialist routes earlier. Directory and design pages link to related services and examples. More specific invitations and form guidance aim to improve enquiry context. Local static and link checks passed. Production NOT VERIFIED.
