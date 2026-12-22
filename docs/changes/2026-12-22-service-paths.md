@@ -1,0 +1,9 @@
+# EI-20261222-02 | Service discovery and enquiry context
+
+22 December 2026, Josh / Codex, autonomous publishing v2 and contextual linking policy. Baseline fe0b910. NOT VERIFIED on production. Implementation and release to be recorded after checks.
+
+Rendered HTML showed the homepage search card led only to the hub. Link directly to /services/care-home-seo/ and /services/home-care/ and move the same choices up from later copy on /services/search-visibility/. Link local SEO in /services/care-directory-management/ to the hub. Link both uncommissioned examples beside the illustration on /services/website-design/. Keep the concepts excluded from indexing.
+
+Give each specialist and directory hero a specific invitation to the same /talk-to-us/ destination. On these pages and the search hub, replace generic form guidance with optional website, homes or coverage and enquiry context. Keep the form controls and privacy warning. Bring Josh’s care management and private enquiry experience from /about/#founder forward on both specialist pages, keeping the existing About link below.
+
+Hypothesis for care home SEO, home care SEO, directory and website design searches was that earlier choices and examples help buyers assess fit and give useful enquiry details. No uplift assumed. Migration and recent redirects complicate attribution. Review crawl and link health after 7 days, matched UK query/page/device impressions and clicks after 28 days and qualified enquiries after 90 days. Local build and check covered 32 pages and 165 redirects. Link comparison found no broken links or orphans. CI to verify browser flows, accessibility, release identity, runtime and production indexability. No real enquiry. Roll back by reverting the PR merge with git revert -m 1, rebuilding and checking the live release and paths again.

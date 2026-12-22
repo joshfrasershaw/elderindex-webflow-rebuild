@@ -417,3 +417,9 @@
  .demo-preview.demo-kindred .demo-hero h3{font-size:1.6rem}
 }
 @media(prefers-reduced-motion:reduce){.demo-site .demo-photo img{transition:none}}
+
+.service-tile p a, .page-hero p a, .service-device-figure figcaption a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.page-hero .hero-buttons .search-action {white-space: normal; text-align: center}

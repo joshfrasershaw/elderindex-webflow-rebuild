@@ -62,7 +62,7 @@ export function applyEditorial(pages, guides) {
     ['How we work with providers', 'We start with a conversation with the owner, director or nominated lead about real services, locations, wording preferences, photographs and permissions, and who responds to enquiries. That turns care-sector experience into concrete page and content decisions. We agree responsibilities, ask you to approve care information and explain what needs testing.', 'If you need a new website, clearer local information or consistent directory profiles, [tell us what you want to improve](/talk-to-us/). The next step is a practical conversation, not an obligation to commission work.']
   ];
   const contextual = {
-    '/services/search-visibility/':'For a more specific scope, review [Home Care SEO](/services/home-care/) or [Care Home SEO](/services/care-home-seo/). The [local SEO guide](/guides/home-care-local-seo/) explains the planning decisions before implementation.',
+    '/services/search-visibility/':'The [local SEO guide](/guides/home-care-local-seo/) explains the planning decisions before implementation.',
     '/services/care-directory-management/':'Use the [directory comparison](/guides/care-directory-comparison/) to assess platform fit and questions about terms, then the [Carehome.co.uk profile checklist](/guides/carehome-co-uk-profile/) to review a home’s factual information.'
   };
   for(const [path,text] of Object.entries(contextual))page(path).sections.at(-1).push(text);
