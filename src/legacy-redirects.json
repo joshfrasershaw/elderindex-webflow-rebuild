@@ -296,5 +296,128 @@
   {
     "from": "/glossary/url-structure",
     "to": "/glossary/"
+  },
+  {
+    "from": "/our-philosophy",
+    "to": "/about/"
+  },
+  {
+    "from": "/framework/technical-performance",
+    "to": "/framework/"
+  },
+  {
+    "from": "/framework/directory-alignment",
+    "to": "/framework/"
+  },
+  {
+    "from": "/framework/google-maps-prominence",
+    "to": "/guides/google-business-profile-care/"
+  },
+  {
+    "from": "/framework/cqc-schema-integration",
+    "to": "/resources/cqc-rating-enquiries/"
+  },
+  {
+    "from": "/resources/glossary",
+    "to": "/glossary/"
+  },
+  {
+    "from": "/glossary/seo",
+    "to": "/glossary/"
+  },
+  {
+    "from": "/glossary/web-vitals",
+    "to": "/glossary/"
+  },
+  {
+    "from": "/glossary/featured-snippet",
+    "to": "/glossary/"
+  },
+  {
+    "from": "/glossary/primary-keyword",
+    "to": "/glossary/"
+  },
+  {
+    "from": "/glossary/anchor-distribution",
+    "to": "/glossary/"
+  },
+  {
+    "from": "/glossary/ranking",
+    "to": "/glossary/"
+  },
+  {
+    "from": "/favicon.ico",
+    "to": "/assets/favicon.svg",
+    "slashVariants": false
+  },
+  {
+    "from": "/services/website-design",
+    "to": "/services/website-design/",
+    "slashVariants": false
+  },
+  {
+    "from": "/services/search-visibility",
+    "to": "/services/search-visibility/",
+    "slashVariants": false
+  },
+  {
+    "from": "/services/website-management",
+    "to": "/services/website-management/",
+    "slashVariants": false
+  },
+  {
+    "from": "/services/care-directory-management",
+    "to": "/services/care-directory-management/",
+    "slashVariants": false
+  },
+  {
+    "from": "/services/care-home-seo",
+    "to": "/services/care-home-seo/",
+    "slashVariants": false
+  },
+  {
+    "from": "/for-care-homes",
+    "to": "/for-care-homes/",
+    "slashVariants": false
+  },
+  {
+    "from": "/for-home-care-agencies",
+    "to": "/for-home-care-agencies/",
+    "slashVariants": false
+  },
+  {
+    "from": "/guides",
+    "to": "/guides/",
+    "slashVariants": false
+  },
+  {
+    "from": "/guides/choosing-a-care-website",
+    "to": "/guides/choosing-a-care-website/",
+    "slashVariants": false
+  },
+  {
+    "from": "/guides/home-care-local-seo",
+    "to": "/guides/home-care-local-seo/",
+    "slashVariants": false
+  },
+  {
+    "from": "/guides/care-directory-comparison",
+    "to": "/guides/care-directory-comparison/",
+    "slashVariants": false
+  },
+  {
+    "from": "/guides/carehome-co-uk-profile",
+    "to": "/guides/carehome-co-uk-profile/",
+    "slashVariants": false
+  },
+  {
+    "from": "/guides/google-business-profile-care",
+    "to": "/guides/google-business-profile-care/",
+    "slashVariants": false
+  },
+  {
+    "from": "/guides/multi-location-home-care-seo",
+    "to": "/guides/multi-location-home-care-seo/",
+    "slashVariants": false
   }
 ]
